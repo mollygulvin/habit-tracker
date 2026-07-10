@@ -6,14 +6,31 @@ import java.util.Scanner;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.CheckBox;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
 
 public class trackHabitsController {
+
     @FXML
-    private Label habitsLabel;
+    private FlowPane habitsContainer;
+
+    @FXML
+    private Label dateLabel;
 
     @FXML 
     private void initialize() {
-        habitsLabel.setText(getHabits());
+        habitsContainer.getChildren().clear();
+        String[] habits = getHabits().split("\n");
+        for (String habit : habits) {
+            if (!habit.trim().isEmpty()) {
+                Label habitLabel = new Label(habit);
+                HBox habitBox = new HBox(10);
+                habitBox.getChildren().addAll(habitLabel, new CheckBox());
+                habitsContainer.getChildren().add(habitBox);
+            }
+        }
+        dateLabel.setText("Today's Date: " + java.time.LocalDate.now());
     }
 
     private String getHabits() {

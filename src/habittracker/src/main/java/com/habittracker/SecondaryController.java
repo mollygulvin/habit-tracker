@@ -1,11 +1,8 @@
 package com.habittracker;
 
 import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Scanner;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
@@ -22,10 +19,11 @@ public class SecondaryController {
         input = habitEnterField.getText();
         FileWriter fw = new FileWriter(filepath, true);
         BufferedWriter bw = new BufferedWriter(fw);
-        bw.write(input);
-        bw.newLine();
-        bw.close();
-
+        if (!(input.isEmpty())){
+            bw.write(input);
+            bw.newLine();
+            bw.close();
+        }
         App.setRoot("primary");
     }
 }
